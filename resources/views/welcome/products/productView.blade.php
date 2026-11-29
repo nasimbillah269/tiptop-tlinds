@@ -178,7 +178,7 @@
                         <div class="tt-contact-row">
                             @if($phoneDigits)
                             <a href="tel:+{{ $phoneDigits }}" class="tt-btn-outline"><i class="fas fa-phone"></i> Call for a quote</a>
-                            <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tt-btn tt-wa"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+                            <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tt-btn tt-wa"><i class="fab fa-whatsapp"></i> Request a Quote</a>
                             @else
                             <a href="{{ url('contact-us') }}" class="tt-btn"><i class="fas fa-envelope"></i> Contact us</a>
                             @endif
