@@ -752,7 +752,7 @@ class EcommerceController extends Controller
   //Products Category Function
   public function productsCategories(Request $r){
 
-    $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+    $ctgPerm = json_decode(Auth::user()->permission->permission ?? '{}', true) ?: []; $allPer = empty($ctgPerm['productsCtg']['all']) && empty($ctgPerm['productsOther']['category']); // category managers see all categories
     // Filter Action Start
 
       if($r->action){
@@ -869,7 +869,7 @@ class EcommerceController extends Controller
       }
 
       //Check Authorized User
-      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+      $ctgPerm = json_decode(Auth::user()->permission->permission ?? '{}', true) ?: []; $allPer = empty($ctgPerm['productsCtg']['all']) && empty($ctgPerm['productsOther']['category']); // category managers see all categories
       if($allPer && $category->addedby_id!=Auth::id()){
         Session()->flash('error','You are unauthorized Try!!');
         return redirect()->route('admin.productsCategories');
@@ -976,7 +976,7 @@ class EcommerceController extends Controller
   
   public function productsTags(Request $r){
 
-      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+      $ctgPerm = json_decode(Auth::user()->permission->permission ?? '{}', true) ?: []; $allPer = empty($ctgPerm['productsCtg']['all']) && empty($ctgPerm['productsOther']['category']); // category managers see all categories
       // Filter Action Start
 
       if($r->action){
@@ -1058,7 +1058,7 @@ class EcommerceController extends Controller
       }
 
       //Check Authorized User
-      $allPer = empty(json_decode(Auth::user()->permission->permission, true)['productsCtg']['all']);
+      $ctgPerm = json_decode(Auth::user()->permission->permission ?? '{}', true) ?: []; $allPer = empty($ctgPerm['productsCtg']['all']) && empty($ctgPerm['productsOther']['category']); // category managers see all categories
       if($allPer && $tag->addedby_id!=Auth::id()){
         Session()->flash('error','You are unauthorized Try!!');
         return redirect()->route('admin.productsTags');
