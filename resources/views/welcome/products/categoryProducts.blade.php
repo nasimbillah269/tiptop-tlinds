@@ -37,8 +37,15 @@
 @section('contents')
 
 @php
-    // other top-level categories for the quick switcher
-    $switchCategories = App\Models\Attribute::where('type', 0)->where('status', 'active')->whereNull('parent_id')->orderBy('id')->get(['id', 'name', 'slug']);
+    // Quick switcher: this category's sub-categories if it has any,
+    // otherwise the top-level categories.
+    $subCategories = App\Models\Attribute::where('type', 0)->where('status', 'active')->where('parent_id', $category->id)->orderBy('id')->get(['id', 'name', 'slug']);
+    if ($subCategories->count()) {
+        // first chip = this category itself ("All ..."), active on this page
+        $switchCategories = collect([(object) ['id' => $category->id, 'name' => 'All ' . $category->name, 'slug' => $category->slug]])->concat($subCategories);
+    } else {
+        $switchCategories = App\Models\Attribute::where('type', 0)->where('status', 'active')->whereNull('parent_id')->orderBy('id')->get(['id', 'name', 'slug']);
+    }
     $hasBanner = $category->bannerFile ? true : false;
     $intro = trim(Str::limit(html_entity_decode(strip_tags($category->short_description ?: $category->description)), 170));
 @endphp
