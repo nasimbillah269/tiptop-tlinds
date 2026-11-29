@@ -629,12 +629,29 @@ class EcommerceController extends Controller
           $product->save();
         }
 
+        // Regular price accepts a single price ("160") or a range ("110-160").
+        // A range is saved as final_price = low, regular_price = high, no discount,
+        // and the website shows it as "110-160 BDT".
+        $priceIsRange = false;
         if($column=='regular_price'){
-          $product->regular_price=$r->data?:0;
+          $raw = trim((string) $r->data);
+          if(preg_match('/^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)$/u', $raw, $m)){
+            $low = min((float) $m[1], (float) $m[2]);
+            $high = max((float) $m[1], (float) $m[2]);
+            $product->regular_price = $high;
+            $product->final_price = $low;
+            $product->discount = 0;
+            $priceIsRange = true;
+          }elseif(is_numeric($raw) || $raw===''){
+            $product->regular_price = $raw==='' ? 0 : (float) $raw;
+          }else{
+            // not a number or a range (e.g. a typo): keep the old price
+            return Response()->json(['success' => false, 'message' => 'Enter a price like 160 or a range like 110-160.']);
+          }
           $product->save();
         }
 
-        if($column=='discount' || $column=='discount_type' || $column=='regular_price'){
+        if(!$priceIsRange && ($column=='discount' || $column=='discount_type' || $column=='regular_price')){
 
           if($product->discount_type=='flat' && $product->discount < $product->regular_price){
             $product->final_price =$product->regular_price - $product->discount;

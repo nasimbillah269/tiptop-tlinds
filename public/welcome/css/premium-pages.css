@@ -336,6 +336,7 @@
 .tt-contact-row a { flex: 1; min-width: 160px; }
 .tt-wa { background: #25d366 !important; }
 .tt-wa:hover { background: #128c7e !important; }
+.tt-enquire .tt-contact-row { margin-top: 14px; }
 
 /* Tabs */
 .tt-tabs { margin-top: 56px; }
@@ -390,6 +391,7 @@
     .tt-buybar .tt-buybar-price b { display: block; font-size: 18px; color: var(--tt-ink); }
     .tt-buybar .tt-buybar-price small { color: var(--tt-muted); font-size: 12px; }
     .tt-buybar .tt-btn { flex: 1; justify-content: center; }
+    .tt-buybar .tt-btn-outline { flex: 0 0 auto; padding-left: 16px; padding-right: 16px; }
     body.tt-has-buybar { padding-bottom: 76px; }
     body.tt-has-buybar .tt-float { bottom: 90px; }
 }

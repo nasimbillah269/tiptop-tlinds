@@ -187,6 +187,21 @@ class WelcomeController extends Controller
         $clients = collect();
 
         $categories =Attribute::latest()->where('type',0)->where('status','active')->where('fetured',true)->get();
+
+        // Show the product sections in the same order as the hero "All Categories"
+        // sidebar: the admin menu "Home Sidebar Categories" if set, else category id order.
+        // Featured categories that are not in the sidebar keep their place at the end.
+        $sidebarMenu = menu('Home Sidebar Categories');
+        $sidebarOrder = $sidebarMenu
+            ? $sidebarMenu->liveSubMenus->where('menu_type', 3)->pluck('src_id')->values()
+            : collect();
+        if ($sidebarOrder->isEmpty()) {
+            $sidebarOrder = Attribute::where('type',0)->where('status','active')->whereNull('parent_id')->orderBy('id')->pluck('id');
+        }
+        $position = $sidebarOrder->flip();
+        $categories = $categories->values()
+            ->sortBy(fn ($ctg, $i) => [$position[$ctg->id] ?? PHP_INT_MAX, $i])
+            ->values();
         $videoGallerys =Attribute::latest()->where('type',4)->where('location','Front Page Gallery')->where('status','active')->first();
         
 

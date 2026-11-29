@@ -1,8 +1,14 @@
 <div class="row">
 	<div class="form-group col-md-4">
-		<label>Regular Price</label>
-		<input type="number" name="regular_price" 
-		value="{{$product->regular_price?$product->regular_price:old('regular_price')}}" 
+		@php
+			// Show "110-160" when the product has a price range (lower final price), else the single price.
+			$rpLow = (float) $product->final_price; $rpHigh = (float) $product->regular_price;
+			$rpNum = fn ($n) => floor($n) == $n ? (string) (int) $n : (string) $n;
+			$rpValue = $rpHigh > 0 ? (($rpLow > 0 && $rpLow < $rpHigh) ? $rpNum($rpLow).'-'.$rpNum($rpHigh) : $rpNum($rpHigh)) : old('regular_price');
+		@endphp
+		<label>Regular Price <small style="color:#999;">(single price, or a range like 110-160)</small></label>
+		<input type="text" name="regular_price" inputmode="decimal"
+		value="{{ $rpValue }}"
 		data-url="{{route('admin.productsUpdateAjax',['regular_price',$product->id])}}" 
 		class="form-control productDataAjaxUpdate form-control-sm priceUpdate regular_price {{$errors->has('regular_price')?'error':''}}"
 		 placeholder="Enter Price">

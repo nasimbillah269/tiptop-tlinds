@@ -398,6 +398,14 @@
 
             $(document).on('change keyup mouseup','.priceUpdate',function(){
 
+                // Range like "110-160": final price is the lower number, no discount
+                var rangeMatch = String($('.regular_price').val()).match(/^\s*(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*$/);
+                if (rangeMatch) {
+                    $('.final_price').val(Math.min(parseFloat(rangeMatch[1]), parseFloat(rangeMatch[2])));
+                    $('.discount').val(''); // a range is saved without a discount
+                    return;
+                }
+
                 var Rprice =parseInt($('.regular_price').val());
 
                 var Dtype =$('.discounttype').val();

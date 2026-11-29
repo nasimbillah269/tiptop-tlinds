@@ -343,6 +343,7 @@ a { transition: color .2s var(--tt-ease); }
     .tt-brand-text strong { font-size: 20px; }
     .tt-brand-text em { font-size: 19px; }
     .header-cart { margin-left: auto; }
+    .navbar-toggler { margin-left: auto; } /* no cart icon: keep menu button on the right */
     .navbar-collapse {
         order: 5;
         flex-basis: 100%;

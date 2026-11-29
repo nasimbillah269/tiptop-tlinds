@@ -184,16 +184,16 @@
                                     <h4>{{ $product->name }}</h4>
                                     <p class="product-short-desc">{{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($product->short_description)))), 140) }}</p>
                                     <p class="product-price">
-                                        {{ priceFullFormat($product->offerPrice()) }}/{{ $product->priceUnit() }}
+                                        {{ $product->priceRange() }}/{{ $product->priceUnit() }}
                                     </p>
                                 </div>
                             </a>
                 
                             <div class="product-actions">
                                 <a href="{{ route('productView', $product->slug ?: Str::slug($product->name)) }}"
-                                   title="{{ $product->running_feet ? 'View Details' : 'Add to cart' }}"
+                                   title="View Details"
                                    class="btn btn-primary addcart btn-cart add-to-cart-btn">
-                                    {{ $product->running_feet ? 'View Details' : 'Add To Cart' }}
+                                    View Details
                                 </a>
                                 {{-- Old AJAX add-to-cart button (disabled). Blade comment so it is not
                                      rendered: as an HTML comment it dumped each product's full JSON into the page.
@@ -207,7 +207,6 @@
                                     Add To Cart
                                 </a>
                                 --}}
-                                <button class="sg copyUrl" style="z-index: 999;" data-url="{{ route('productView', $product->slug ?: Str::slug($product->name)) }}"> <i class="fa-solid fa-share-nodes"></i></button>
                             </div>
                 
                         </div>
@@ -224,7 +223,9 @@
     </section>
 
     <!-- Video Gallery (bottom of the page) -->
-    @if($videoGallerys && $videoGallerys->galleryImages()->where('file_type',5)->count())
+    {{-- Video section hidden for now. To show it again, change $showVideoSection to true. --}}
+    @php $showVideoSection = false; @endphp
+    @if($showVideoSection && $videoGallerys && $videoGallerys->galleryImages()->where('file_type',5)->count())
     <section class="tt-video-section">
         <div class="container">
             <div class="section-title tt-section-head">

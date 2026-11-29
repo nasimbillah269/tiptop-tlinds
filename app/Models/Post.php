@@ -309,6 +309,21 @@ class Post extends Model
         return $max;
     }
     
+    // Price shown on the website as a range: "110-160 BDT" (sale price - regular price).
+    // Shows a single price when there is no higher regular price.
+    public function priceRange(){
+        $low  = (float) $this->offerPrice();
+        $high = (float) $this->regular_price;
+        $fmt = function ($n) {
+            $dec = floor($n) == $n ? 0 : (int) general()->currency_decimal;
+            return number_format($n, $dec);
+        };
+        $amount = ($high > $low && $low > 0) ? $fmt($low).'-'.$fmt($high) : $fmt(max($low, $high));
+        return general()->currency_position == 0
+            ? general()->currency.' '.$amount
+            : $amount.' '.general()->currency;
+    }
+
     public function offerPrice(){
         if(general()->product_discount > 0 && general()->product_discount <= 100){
             $price =$this->regular_price - ($this->regular_price*general()->product_discount/100);

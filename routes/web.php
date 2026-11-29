@@ -50,20 +50,22 @@ Route::any('/register',[AuthController::class,'register'])->name('register')->mi
 Route::post('/log-out',[AuthController::class,'logout'])->name('logout');
 
 
-Route::any('add-to-cart/{id}',[CartController::class,'addToCart'])->name('addToCart');
-Route::get('change-to-cart/{product}/{type}',[CartController::class,'changeToCart'])->name('changeToCart');
-Route::get('select-delivery-area/{id}',[CartController::class,'selectDeliveryArea'])->name('selectDeliveryArea');
-Route::get('carts',[CartController::class,'carts'])->name('carts');
-Route::any('checkout',[CartController::class,'checkout'])->name('checkout');
-Route::get('order-payment/{id}',[CartController::class,'orderPayment'])->name('orderPayment')->middleware('auth');;
-Route::get('order-payment-send/{type}/{id}',[CartController::class,'orderPaymentSend'])->name('orderPaymentSend')->middleware('auth');;
+// Contact-only site: cart, checkout and online ordering are switched off.
+// These URLs send visitors to the Contact page (route names kept for old links).
+Route::redirect('add-to-cart/{id}','/contact-us')->name('addToCart');
+Route::redirect('change-to-cart/{product}/{type}','/contact-us')->name('changeToCart');
+Route::redirect('select-delivery-area/{id}','/contact-us')->name('selectDeliveryArea');
+Route::redirect('carts','/contact-us')->name('carts');
+Route::redirect('checkout','/contact-us')->name('checkout');
+Route::redirect('order-payment/{id}','/contact-us')->name('orderPayment');
+Route::redirect('order-payment-send/{type}/{id}','/contact-us')->name('orderPaymentSend');
 Route::any('OrderTrack',[CartController::class,'OrderTrack'])->name('OrderTrack');
 Route::get('order-invoice/{invoice}',[CartController::class,'invoiceView'])->name('invoiceView');
 Route::get('wishlist-compare/update/{id}/{type}',[CartController::class,'wishlistCompareUpdate'])->name('wishlistCompareUpdate');
 Route::get('my-wishlist',[CartController::class,'myWishlist'])->name('myWishlist');
 Route::get('my-compare',[CartController::class,'myCompare'])->name('myCompare');
-Route::post('my-coupon-apply',[CartController::class,'couponApply'])->name('couponApply');
-Route::post('order-now/{id}',[CartController::class,'orderNow'])->name('orderNow');
+Route::redirect('my-coupon-apply','/contact-us')->name('couponApply');
+Route::redirect('order-now/{id}','/contact-us')->name('orderNow');
 
 Route::get('/{slug}',[WelcomeController::class,'pageView'])->name('pageView');
 

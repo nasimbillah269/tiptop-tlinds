@@ -33,13 +33,6 @@
         <div class="container">
             @include(general()->theme.'.layouts.brand', ['useLogo' => true])
 
-            <div class="header-cart">
-                <a href="{{ url('carts') }}" class="header-cart-link" aria-label="Cart">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span class="cart-counts">@isset($cartsCount){{ $cartsCount }}@endisset</span>
-                </a>
-            </div>
-
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
