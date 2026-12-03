@@ -14,9 +14,14 @@
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Old /public/... category URL -> clean URL (checks the original request, so no loop)
-  RewriteCond %{THE_REQUEST} \s/public/product-category/wooden-blinds/?[\s?]
-  RewriteRule ^ https://curtainsbd.com/product-category/wooden-blinds [R=301,L]
+  # ---- tiptop-window.com: Laravel rewrite থেকে বাদ ----
+  # Domain দিয়ে এলে (addon domain) কিছু rewrite হবে না, ফোল্ডারের index ফাইল সরাসরি চলবে
+  RewriteCond %{HTTP_HOST} ^(www\.)?tiptop-window\.com$ [NC]
+  RewriteRule ^ - [L]
+
+  # Main domain থেকে /tiptop-window.com/ path দিয়ে এলেও public/-এ পাঠাবে না
+  RewriteRule ^tiptop-window\.com(/|$) - [L]
+  # -------------------------------------------------
 
   # Redirect all requests to /public.
   RewriteRule ^public/ - [L]
@@ -31,16 +36,11 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
-
-
 # Old/renamed product URLs -> current pages (301 keeps SEO value)
-RedirectMatch 301 ^/(?:public/)?product/premium-vertical-blinds-uttara/?$ https://curtainsbd.com/product/premium-vertical-blinds-uttara-dhaka
-RedirectMatch 301 ^/(?:public/)?product/denver/?$ https://curtainsbd.com/product/denver-semi-blackout-roller-blinds
-RedirectMatch 301 ^/(?:public/)?product/monica/?$ https://curtainsbd.com/product-category/roller-blinds
-RedirectMatch 301 ^/(?:public/)?product/vertical-blinds-dhaka-curtains-bd/?$ https://curtainsbd.com/product-category/vertical-blinds
-RedirectMatch 301 ^/(?:public/)?product/vertical-blinds-vertical-blinds-curtain-vertical-blind-supplier/?$ https://curtainsbd.com/product-category/vertical-blinds
-
-Redirect 301 /product-category/roll-blinds /product-category/roller-blinds
+# tiptop-window.com ডোমেইনে এই redirect গুলো কাজ করবে না
+<If "%{HTTP_HOST} !~ /tiptop-window\.com$/i">
+  Redirect 301 /product-category/roll-blinds /product-category/roller-blinds
+</If>
 
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php83” package as the default “PHP” programming language.
